@@ -10,18 +10,17 @@ title: "  ㄴ Identify 기능"
 
 스캐너가 검출한 OSS 정보를 확인하고, 수정할 수 있는 기능입니다.
 
-수정가능한 정보는 OSS Name, OSS Version, License, Download location, Comment, Exclude입니다.    
-Copyright는 Scanned 값 그대로라 Identify로 고치지 못합니다.
+수정 가능한 정보는 OSS Name, OSS Version, License, Download location, Comment, Exclude입니다.    
+Copyright는 Scanned 값 그대로 유지하기 위해 수정할 수 없습니다.    
 
-Source와 Binary 분석은 경로(path)에, Dependency는 purl에 저장됩니다.     
+Source와 Binary 분석은 경로(path)에, Dependency는 purl을 key로 저장됩니다.     
 같은 프로젝트를 다시 분석하면 그 경로나 purl에 저장해 둔 Identified 정보가 나옵니다.    
 새 분석의 Scanned 값이 이전과 다르면 자동으로 적용되지 않습니다.     
 - 이 때의 처리 방법은 [재분석할 경우](#rescan)를 참고하시기 바랍니다.    
 
-
 <div class="note">분석이 대기 중이거나 실행 중일 때, 또는 프로젝트가 archived이면 Identify 할 수 없습니다.</div>
 
-### 저장하는 값
+### Column별 작성할 내용
 {: #fields .under-bar-title}
 
 | Column명 | 작성할 내용 |
@@ -47,12 +46,10 @@ Source와 Binary 분석은 경로(path)에, Dependency는 purl에 저장됩니�
 
 Identify 적용 상태는 화면에 보이는 값이 Scanned 값과 같은지로 정해집니다. 점에 마우스를 올리면 상태를 확인할 수 있습니다.
 
-| 상태 | 점 | 의미 |
-|:-----|:---|:-----|
-| Scanned | 파란색 | 화면에 보이는 값이 이번 분석 결과와 동일합니. |
-| Identified | 노란색 | 저장한 값이 적용 중입니다. 파일 카드에는 Identified 또는 Scanned 태그가 붙습니다. |
-| Partly identified | 노란색이 반만 채워짐 | 폴더만 해당합니다. 그 아래 OSS가 있는 파일 중 일부만 Identified이고, 그 폴더에는 폴더 규칙이 없습니다. |
-| 점 없음 | | OSS가 없는 파일입니다. 폴더 규칙도 받지 않습니다. |
+- **Scanned** : 파란색 점입니다. 화면에 보이는 값이 이번 분석 결과와 동일합니다.
+- **Identified** : 노란색 점입니다. 저장한 값이 적용 중입니다. 파일 카드에는 Identified 또는 Scanned 태그가 붙습니다.
+- **Partly identified** : 노란색이 반만 채워진 점입니다. 폴더만 해당합니다. 그 아래 OSS가 있는 파일 중 일부만 Identified이고, 그 폴더에는 폴더 규칙이 없습니다.
+- **점 없음** : OSS가 없는 파일입니다. 폴더 규칙도 받지 않습니다.
 
 폴더에 폴더 규칙이 있거나, 하위 경로에 OSS가 있는 파일이 모두 Identified면 폴더 점은 노란색입니다.
 
@@ -126,7 +123,7 @@ File(Source/Binary) 또는 Package(Dependency) 하나를 누릅니다.
 
 ![edit_oss](images/7_fl_ss_v2_edit.png){: .styled-image}
 
-### 3-3. Folder Rule - 폴더에 같은 값을 적용
+### 3-3. Folder Rule - 폴더에 같은 값을 적용하는 방법
 {: .specific-title}
 
 한 폴더 아래 파일에 같은 OSS 정보를 넣을 때 씁니다. Dependency에는 이 규칙이 없습니다.
@@ -149,7 +146,7 @@ File(Source/Binary) 또는 Package(Dependency) 하나를 누릅니다.
 
 
 
-### 4. 라이선스를 목록에서 고릅니다
+### 3-4. 라이선스 수정 방법
 {: .specific-title}
 
 OSS Table과 파일 카드에서는 **...** 를 바로 누릅니다. Bulk Edit에서는 License 칸의 체크박스를 선택한 뒤에 **...** 가 열립니다.
@@ -170,18 +167,14 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 ![reset](images/7_fl_ss_v2_reset.png){: .styled-image}
 
-| 번호 | 이름 | 내용 |
-|:----:|:-----|:-----|
-| 1 | **행 선택** | 되돌릴 행입니다. 선택하면 **Reset**이 켜집니다. |
-| 2 | **Reset** | 확인 창을 엽니다. |
+- **1. 행 선택** : 되돌릴 행입니다. 선택하면 **Reset**이 켜집니다.
+- **2. Reset** : 확인 창을 엽니다.
 
 ![reset_dialog](images/7_fl_ss_v2_reset_dialog.png){: .styled-image}
 
-| 번호 | 이름 | 내용 |
-|:----:|:-----|:-----|
-| 1 | **비교** | 노란색은 지금 Identified 값이고, 회색은 돌아갈 Scanned 값입니다. |
-| 2 | **Cancel** | 바꾸지 않습니다. |
-| 3 | **Reset** | 저장이 지워지고 상태가 Scanned로 바뀝니다. |
+- **1. 비교** : 노란색은 지금 Identified 값이고, 회색은 돌아갈 Scanned 값입니다.
+- **2. Cancel** : 바꾸지 않습니다.
+- **3. Reset** : 저장이 지워지고 상태가 Scanned로 바뀝니다.
 
 같이 고른 Scanned 행은 그대로 둡니다. 저장하지 않은 수정이 있으면 버릴지 먼저 묻습니다.
 
@@ -207,7 +200,7 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 ![project_summary](images/7_fl_ss_v2_summary.png){: .styled-image}
 
 
-## 재분석할 경우
+### 재분석할 경우
 {: #rescan .left-bar-title}
 
 같은 프로젝트를 다시 분석하면, 같은 경로의 파일과 같은 purl의 패키지에는 저장해 둔 Identified 값이 다시 보입니다.
@@ -216,11 +209,16 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 ![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
 
-| 번호 | 이름 | 내용 |
-|:----:|:-----|:-----|
-| 1 | **경고** | 재분석 후 적용되지 않은 건수입니다. 문구는 `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.`입니다. |
-| 2 | **해당 항목 보기** | 적용되지 않은 행만 엽니다. 문구는 `적용되지 않은 N건만 표시하고 있습니다.`로 바뀌고, 버튼은 **전체 목록 보기**가 됩니다. |
-| 3 | **경고 아이콘** | OSS Name 앞의 아이콘입니다. 이전 Scanned 값, 새 Scanned 값, Identified 값을 비교합니다. 여기서 처리하기 전에는 그 행의 저장 값이 적용되지 않습니다. |
+- **1. 경고**
+    - 재분석 후 적용되지 않은 건수입니다.     
+        - `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.`
+- **2. 해당 항목 보기** 
+    - 적용되지 않은 행만 엽니다. 
+        - 문구는 `적용되지 않은 N건만 표시하고 있습니다.`로 바뀌고, 버튼은 **전체 목록 보기**가 됩니다.
+- **3. 경고 아이콘**
+    - OSS Name 앞의 아이콘입니다. 
+    - 이전 Scanned 값, 새 Scanned 값, Identified 값을 비교합니다. 
+    - 여기서 처리하기 전에는 그 행의 저장 값이 적용되지 않습니다.
 
 ![held_back_dialog](images/7_fl_ss_v2_held_dialog.png){: .styled-image}
 
