@@ -106,7 +106,7 @@ File(Source/Binary) 또는 Package(Dependency) 하나를 누릅니다.
 카드의 **Reset**은 이 카드에 직접 저장한 Identified 값을 지우고 Scanned 값으로 되돌립니다. 그 카드의 체크박스를 선택했을 때만 켜집니다.     
 사용 방법은 [Reset](#identify-reset)과 같습니다.
 
-패키지를 선택하면 같은 OSS 칸과 함께 **Depends on**, **Required by**가 나와 의존 관계를 확인할 수 있습니다.
+Dependency 탭에서는 패키지를 선택하면 같은 OSS 칸과 함께 **Depends on**, **Required by** 정보를 볼 수 있어 패키지간 의존 관계를 확인할 수 있습니다.
 
 ### 3-2. 여러 행을 한 번에 수정하는 방법
 {: .specific-title}
