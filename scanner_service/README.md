@@ -66,11 +66,11 @@ title: 🚩FOSSLight Scanner Service
 {: .specific-title}
 
 3.0.0부터 분석이 끝나면 프로젝트 화면의 개수를 눌러 결과를 열고 왼쪽 트리와 오른쪽 OSS 표에서 검출 내용을 확인한 뒤 Identify 할 수 있습니다.  
-Identify는 스캐너가 찾은 값 위에, 사용자가 확인한 OSS 이름·버전·라이선스·Download location·Comment·Exclude를 덮어 저장하는 기능입니다.     
-저장한 값은 분석 결과가 다시 만들어져도 같은 경로(Dependency는 같은 purl)에 다시 붙고 [FOSSLight Hub Identification](https://fosslight.org/hub-guide/tutorial/1_project/2_Identification/)에 올리는 FOSSLight Report에 반영됩니다.
+Identify는 스캐너가 분석한 결과를 사용자가 확인한 OSS 이름·버전·라이선스·Download location·Comment·Exclude 정보로 수정하는 기능입니다.     
+프로젝트를 재분석하더라도 같은 Path(Source, Binary) 또는 같은 purl(Dependency)이라면 Scan결과 대신 수정된 Identified 정보가 나오며, FOSSLight Report에 반영됩니다.     
 
 Creator와 Editor만 Identify 권한이 부여됩니다.    
-분석이 실행 중이거나 프로젝트가 archived이면 수정도 닫힙니다.
+분석이 실행 중이거나 프로젝트가 archived이면 수정 불가능합니다..
 
 ![analysis_result](images/7_fl_ss_v2_summary.png){: .styled-image}
 
@@ -99,10 +99,12 @@ Creator와 Editor만 Identify 권한이 부여됩니다.
 8. **라이선스 칩** : 이름을 누르면 그 라이선스가 있는 경로만 남고 숫자를 누르면 그 라이선스가 있는 파일을 목록으로 엽니다. 긴 목록은 **+ more** 로 펼칩니다. 선택한 라이선스는 트리 위의 칩에서 지웁니다.
 9. **Edit** : 체크한 행을 한 번에 수정하는 창을 엽니다.
 10. **Save** : 칸에 직접 입력한 값을 저장합니다.
-11. **By folder / All files** : By folder는 선택한 폴더 바로 아래의 폴더와 파일, All files는 그 아래 모든 깊이의 파일입니다.
+11. **By folder / All files** : By folder는 선택한 폴더 바로 아래의 폴더와 파일, All files는 모든 파일입니다.
 12. **Identified only** : 상태가 Identified인 행만 남깁니다.
 
-파일 트리의 OSS 표입니다. Column header 아래 검색은 칸 내용의 일부만 맞아도 되고 대소문자를 구분하지 않습니다. 여러 열을 함께 쓰면 모든 검색에 맞는 행만 남습니다.
+#### OSS Table
+- Column header 아래 검색은 칸 내용의 일부만 맞아도 되고 대소문자를 구분하지 않습니다.     
+- 여러 열을 함께 쓰면 모든 검색에 맞는 행만 남습니다.
 
 ![oss_table](images/7_fl_ss_v2_oss_table.png){: .styled-image}
 
@@ -112,13 +114,13 @@ Creator와 Editor만 Identify 권한이 부여됩니다.
 4. **OSS Version** : Open Source Software Version입니다.
 5. **License** : **...** 버튼은 FOSSLight 라이선스 목록입니다. 여러 개를 고르면 쉼표로 이어서 저장됩니다.
 6. **Download location** : OSS의 소스 코드를 다운받을 수 있는 URL입니다.
-7. **Copyright** : 길면 줄여 보여 줍니다. 스캐너가 찾은 값이라 Identify로 고치지 않습니다. 칸에 마우스를 올리면 모든 Copyright를 확인할 수 있고 3줄 이상일 경우 클릭하여 복사할 수 있습니다.  
+7. **Copyright** : Scanned값 그대로이며 Identify로 고치지 않습니다. 칸에 마우스를 올리면 모든 Copyright를 확인할 수 있고 3줄 이상일 경우 클릭하여 복사할 수 있습니다.      
 8. **Exclude** : 체크하면 그 행은 FOSSLight Report에서 빠집니다.
 9. **Comment**
 10. **folder rule** : 폴더 행을 수정해 저장하면, 그 폴더 아래에서 이미 OSS가 검출된 경로가 같은 값을 물려받습니다. 파일에 직접 저장한 값이 우선합니다. 물려받은 행에는 **inherited**가 붙습니다. OSS가 없는 파일에는 적용되지 않습니다.
 11. **정보 아이콘** : 그 경로를 Identify 했다는 표시입니다.
 
-Copyright 탭입니다.
+#### Copyright Tab
 
 ![copyright](images/7_fl_ss_v2_copyright.png){: .styled-image}
 
@@ -128,7 +130,7 @@ Copyright 탭입니다.
 4. **COUNT** : 그 문장이 나온 파일 수입니다. Dependency에서는 패키지 수입니다. 문장을 누르면 그 문장이 있는 항목만 목록에 남습니다.
 5. **페이지당 개수** : 한 페이지에 보여줄 Copyright 수입니다.
 
-Dependency 트리입니다.
+#### Dependency Tree
 
 ![dependency_tree](images/7_fl_ss_v2_dependency.png){: .styled-image}
 
@@ -138,7 +140,7 @@ Dependency 트리입니다.
 4. **Licenses** : 선택한 그룹의 라이선스 탭입니다. 파일 트리의 7번과 같습니다.
 5. **라이선스 칩** : 파일 트리의 8번과 같습니다.
 
-Dependency OSS 표입니다. Comment 열은 없고 패키지를 선택하면 카드에서 Comment를 확인합니다.
+#### Dependency OSS Table    
 
 ![dependency_table](images/7_fl_ss_v2_dependency_table.png){: .styled-image}
 
@@ -154,7 +156,10 @@ Dependency OSS 표입니다. Comment 열은 없고 패키지를 선택하면 카
 10. **관계 배지** : Direct, Transitive, Root package 중 하나입니다.
 11. **정보 아이콘** : 그 패키지를 Identify 했다는 표시입니다.
 
-파일 카드입니다. 패키지를 선택하면 같은 OSS 칸과 함께 **Depends on**, **Required by**가 나와 의존 관계를 따라갑니다.
+
+#### 파일 카드
+- Source, Binary에서는 OSS 정보와 함께 Code 항목에서 스캐너가 검출한 OSS 정보의 근거를 확인할 수 있습니다.
+- Dependency에서는 OSS 정보과 함께 **Depends on**, **Required by**정보를 통해 해당패키지의 의존 관계를 확인할 수 있습니다.    
 
 ![file_oss](images/7_fl_ss_v2_file.png){: .styled-image}
 
@@ -169,4 +174,4 @@ Dependency OSS 표입니다. Comment 열은 없고 패키지를 선택하면 카
 9. **Copyright**
 10. **Exclude from the report** : 표의 Exclude와 같습니다.
 11. **Save**
-12. **Code** : 매칭된 줄을 강조해서 보여 줍니다.
+12. **Code** : Code 항목에서 스캐너가 검출한 OSS 정보의 근거를 확인합니다.
