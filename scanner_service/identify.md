@@ -106,7 +106,7 @@ File(Source/Binary) 또는 Package(Dependency) 하나를 누릅니다.
 카드의 **Reset**은 이 카드에 직접 저장한 Identified 값을 지우고 Scanned 값으로 되돌립니다. 그 카드의 체크박스를 선택했을 때만 켜집니다.     
 사용 방법은 [Reset](#identify-reset)과 같습니다.
 
-패키지를 선택하면 같은 OSS 칸과 함께 **Depends on**, **Required by**가 나와 의존 관계를 확인할 수 있습니다.
+Dependency 탭에서는 패키지를 선택하면 같은 OSS 칸과 함께 **Depends on**, **Required by** 정보를 볼 수 있어 패키지간 의존 관계를 확인할 수 있습니다.
 
 ### 3-2. 여러 행을 한 번에 수정하는 방법
 {: .specific-title}
@@ -230,4 +230,8 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 이번 분석에 없는 경로나 purl의 기록은 목록과 경고 건수에 나오지 않습니다. 다음 분석에 같은 경로나 purl이 다시 나오면 그 기록이 돌아옵니다.
 
-Source만, Binary만, 또는 Dependency만 다시 분석하면 화면에는 그 분석 결과가 보입니다. 이번 분석이 다루지 않은 종류에 저장해 둔 값은 그대로 둡니다. Source만 다시 분석해도 Dependency에 저장한 값은 유지됩니다. 폴더 규칙은 이 경고로 지워지지 않고, OSS가 있는 하위 경로에 계속 적용됩니다.
+Source만, Binary만, 또는 Dependency만 다시 분석하면 화면에는 그 분석 결과가 보입니다.     
+이번 분석이 다루지 않은 종류에 저장해 둔 값은 그대로 둡니다.     
+Source만 다시 분석해도 Dependency에 저장한 값은 유지됩니다.     
+폴더 규칙은 이 경고로 지워지지 않고, OSS가 있는 하위 경로에 계속 적용됩니다.    
+
