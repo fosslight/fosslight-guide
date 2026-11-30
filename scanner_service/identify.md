@@ -158,7 +158,7 @@ OSS Table과 파일 카드에서는 **...** 를 바로 누릅니다. Bulk Edit�
 ![license_picker](images/7_fl_ss_v2_license.png){: .styled-image}
 
 
-### 5. 저장한 값을 되돌리는 법
+### 4. 저장한 값을 되돌리는 법
 {: #identify-reset .specific-title}
 
 행에 직접 저장한 Identified 값을 지우고, 이번 분석의 Scanned 값으로 되돌립니다.
@@ -167,14 +167,14 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 ![reset](images/7_fl_ss_v2_reset.png){: .styled-image}
 
-- **1. 행 선택** : 되돌릴 행입니다. 선택하면 **Reset**이 켜집니다.
-- **2. Reset** : 확인 창을 엽니다.
+**1. 행 선택** : 되돌릴 행입니다. 선택하면 **Reset**이 켜집니다.
+**2. Reset** : 확인 창을 엽니다.
 
 ![reset_dialog](images/7_fl_ss_v2_reset_dialog.png){: .styled-image}
 
-- **1. 비교** : 노란색은 지금 Identified 값이고, 회색은 돌아갈 Scanned 값입니다.
-- **2. Cancel** : 바꾸지 않습니다.
-- **3. Reset** : 저장이 지워지고 상태가 Scanned로 바뀝니다.
+**1. 비교** : 노란색은 지금 Identified 값이고, 회색은 돌아갈 Scanned 값입니다.
+**2. Cancel** : 바꾸지 않습니다.
+**3. Reset** : 저장이 지워지고 상태가 Scanned로 바뀝니다.
 
 같이 고른 Scanned 행은 그대로 둡니다. 저장하지 않은 수정이 있으면 버릴지 먼저 묻습니다.
 
@@ -182,7 +182,7 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 재분석 후 적용되지 않은 행은 비교 창에서 처리합니다.
 
-### 6. 리포트를 받아 Hub에 올립니다
+### 5. 리포트를 받아 Hub에 올립니다
 {: .specific-title}
 
 프로젝트 화면의 **FOSSLight Report**는 Hub Identification에 올리는 파일입니다. 프로젝트 목록의 Download 아이콘으로도 받을 수 있습니다.
@@ -209,15 +209,15 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 ![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
 
-- **1. 경고**
+1. **경고**
     - 재분석 후 적용되지 않은 건수입니다.     
         - `재분석 후 N건의 Identified 값이 적용되지 않았습니다. Scanned 값이 이전과 달라졌습니다.`
-- **2. 해당 항목 보기** 
-    - 적용되지 않은 행만 엽니다. 
+2. **해당 항목 보기**
+    - 적용되지 않은 행만 엽니다.
         - 문구는 `적용되지 않은 N건만 표시하고 있습니다.`로 바뀌고, 버튼은 **전체 목록 보기**가 됩니다.
-- **3. 경고 아이콘**
-    - OSS Name 앞의 아이콘입니다. 
-    - 이전 Scanned 값, 새 Scanned 값, Identified 값을 비교합니다. 
+3. **경고 아이콘**
+    - OSS Name 앞의 아이콘입니다.
+    - 이전 Scanned 값, 새 Scanned 값, Identified 값을 비교합니다.
     - 여기서 처리하기 전에는 그 행의 저장 값이 적용되지 않습니다.
 
 ![held_back_dialog](images/7_fl_ss_v2_held_dialog.png){: .styled-image}
