@@ -99,7 +99,7 @@ title: 🚩FOSSLight Scanner Service
 
 3.0.0부터 분석이 끝나면 프로젝트 화면의 개수를 눌러 결과를 엽니다. 왼쪽 트리와 오른쪽 OSS 표에서 검출 내용을 확인한 뒤 Identify 할 수 있습니다.
 
-[**Identify**](identify.md)는 스캐너가 분석한 결과를, 확인한 OSS 이름·버전·라이선스·Download location·Comment·Exclude로 수정하는 기능입니다.       
+[**Identify**](identify.md)는 스캐너가 분석한 결과를, 확인한 OSS 이름·버전·라이선스·Download location·Comment·Exclude 정보로 수정하는 기능입니다.       
 
 동일 프로젝트를 다시 분석해도 같은 Path(Source, Binary) 또는 같은 purl(Dependency)이면 Scan 결과 대신 수정한 Identified 정보가 나옵니다.     
 
@@ -153,7 +153,7 @@ Creator와 Editor만 Identify 할 수 있습니다.
 5. **License** : **...** 버튼으로 라이선스 목록에서 선택 가능합니다. 여러 개를 고르면 쉼표로 이어 저장됩니다.
 6. **Download location** : OSS 소스 코드를 받을 수 있는 URL입니다.
 7. **Copyright** : Scanned 값 그대로입니다. Identify로 고치지 않습니다. 칸에 마우스를 올리면 모든 Copyright를 볼 수 있고, 3줄 이상이면 클릭해 복사합니다.
-8. **Exclude** : 체크하면 그 행은 FOSSLight Report에서 빠집니다.
+8. **Exclude** : 체크하면 그 행은 FOSSLight Report에 Exclude로 작성됩니다.
 9. **Comment** : 이 행에 남기는 메모입니다.
 10. **folder rule** : 폴더 행을 수정해 저장하면, 그 아래에서 이미 OSS가 검출된 경로가 같은 값을 받습니다. 파일에 직접 저장한 값이 우선합니다. 물려받은 행에는 **inherited**가 붙습니다. OSS가 없는 파일에는 적용되지 않습니다.
 11. **정보 아이콘** : 그 경로를 Identify 했다는 표시입니다.
@@ -214,6 +214,6 @@ Creator와 Editor만 Identify 할 수 있습니다.
 7. **Download location** : OSS 소스 코드를 받을 수 있는 URL입니다.
 8. **Comment** : 이 항목에 남기는 메모입니다.
 9. **Copyright** : Scanned 값입니다. Identify로 고치지 않습니다.
-10. **Exclude from the report** : 표의 Exclude와 같습니다. 체크하면 리포트에서 빠집니다.
+10. **Exclude from the report** : 체크하면 해당 OSS는 FOSSLight Report에 Exclude로 작성됩니다.
 11. **Save** : 카드에서 수정한 값을 저장합니다.
 12. **Code** : 스캐너가 검출한 OSS 정보의 근거입니다.
