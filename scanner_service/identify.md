@@ -30,8 +30,8 @@ Source와 Binary 분석은 경로(path)에, Dependency는 purl을 key로 저장�
 | License | 확인한 라이선스입니다. 여러 개는 쉼표로 적습니다. 순서만 바뀐 것은 변경으로 보지 않습니다. |
 | Download location | 소스 코드를 받을 수 있는 URL입니다. |
 | Comment | 메모용 커멘트를 작성할 수 있습니다. |
-| Exclude | 체크하면 그 행은 FOSSLight Report에서 빠집니다. 파일 카드의 **Exclude from the report**와 같습니다. |
-| Copyright | Copryright는 Scanned 값을 유지하므로 수정할 수 없습니다. |
+| Exclude | 체크하면 그 행은 FOSSLight Report에 Exclude로 작성됩니다. |
+| Copyright | Copyright는 Scanned 값을 유지하므로 수정할 수 없습니다. |
 
 수정하지 않고 **Save**를 누르면 그 칸은 Scanned 값으로 남습니다.    
 내용을 지우고 저장하면 그 값을 지운 것으로 남습니다.
@@ -96,7 +96,7 @@ Identified 값과는 별개이고 고칠 수 없습니다.
 File(Source/Binary) 또는 Package(Dependency) 하나를 누릅니다.
 
 1. OSS 카드에서 값을 수정합니다. 수정할 칸은 [저장하는 값](#fields)과 같습니다. License는 칸에 적거나 오른쪽 **...** 로 목록에서 고릅니다.
-2. 리포트에서 빼려면 **Exclude from the report**를 체크합니다.
+2. 사용되지 않은 OSS라면 **Exclude from the report**를 체크합니다.
 3. **Save**를 누릅니다. 화면이 다시 열리고 상태가 바뀝니다.
 
 ![file_oss](images/7_fl_ss_v2_file.png){: .styled-image}
@@ -116,7 +116,7 @@ Dependency 탭에서는 패키지를 선택하면 같은 OSS 칸과 함께 **Dep
 1. OSS Table에서 고칠 행의 체크박스를 선택합니다. 헤더의 체크박스는 그 페이지의 행을 모두 선택합니다.
 2. **Edit**를 누릅니다.
 3. 바꿀 항목만 체크하고 값을 적습니다. 체크하지 않은 항목은 선택된 행에서 그대로 둡니다.
-4. 값을 지우려면 그 항목을 체크하고 칸을 비웁니다. Exclude는 **Exclude**(리포트에서 제외) 또는 **Include**(리포트에 유지) 중 하나를 고릅니다.
+4. 값을 지우려면 그 항목을 체크하고 칸을 비웁니다. Exclude는 **Exclude**(전체 Exclude 처리) 또는 **Include**(전체 Exclude 해제) 중 하나를 고릅니다.
 5. **Change**를 누릅니다. 선택한 모든 행에 바로 저장됩니다.
 
 표의 값이 이번 분석 결과와 같으면 상태는 Scanned입니다. 저장한 값이 다르면 Identified입니다.
@@ -191,7 +191,6 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 - 적용 중인 Identified 값이 있으면 그 값이 반영된 리포트를 받습니다.
 - 아직 Identified 값이 하나도 없으면 Scanned 결과 그대로의 리포트를 받습니다.
-- Exclude를 체크한 행은 리포트에서 빠집니다.
 
 저장한 값을 이전 Scanned 값과 같게 되돌려 저장 기록이 모두 사라지면, 이후 다운로드는 다시 스캐너 결과 리포트입니다.
 
@@ -205,7 +204,8 @@ OSS Table에서 되돌릴 행을 선택합니다. 파일 카드나 Dependency �
 
 같은 프로젝트를 다시 분석하면, 같은 경로의 파일과 같은 purl의 패키지에는 저장해 둔 Identified 값이 다시 보입니다.
 
-이름, 버전, 라이선스, Download location, Comment, Exclude의 Scanned 값이 이전 분석과 모두 같을 때만 그 값이 자동으로 적용됩니다. 하나라도 달라지면 화면은 새 스캐너 값을 보여주고, 표 위에 경고가 나옵니다.
+이름, 버전, 라이선스, Download location, Comment, Exclude의 Scanned 값이 이전 분석과 모두 같을 때만 그 값이 자동으로 적용됩니다.     
+**하나라도 달라지면 화면은 새 스캐너 값을 보여주고, 표 위에 경고가 나옵니다.**
 
 ![held_back](images/7_fl_ss_v2_held.png){: .styled-image}
 
