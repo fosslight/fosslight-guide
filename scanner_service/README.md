@@ -6,12 +6,31 @@ title: 🚩FOSSLight Scanner Service
 
 # (LGE Only) FOSSLight Scanner Service 
 
+## 목차
+{: .left-bar-title}
+
+- [개요](#개요)
+- [사용 방법](#사용-방법)
+  - [로그인](#로그인)
+  - [Create a Project](#create-a-project)
+    - [프로젝트](#프로젝트)
+    - [Inputs](#inputs)
+    - [Pipeline](#pipeline)
+    - [Pipeline options](#pipeline-options)
+  - [분석 결과](#분석-결과)
+    - [결과 화면](#결과-화면)
+    - [OSS Table](#oss-table)
+    - [Copyright Tab](#copyright-tab)
+    - [Dependency Tree](#dependency-tree)
+    - [Dependency OSS Table](#dependency-oss-table)
+    - [파일 카드](#파일-카드)
+
 ## 개요
 {: .left-bar-title}
 
 웹 서비스에서 [FOSSLight Scanner](https://fosslight.org/fosslight-guide/scanner/)로 Source, Binary, Dependency를 분석합니다. 결과는 [FOSSLight Report](https://fosslight.org/hub-guide/learn/2_fosslight_report.html)로 만들어집니다.
 
-- URL : [http://fs.lge.com](http://fs.lge.com)
+- URL : [https://fs.lge.com](https://fs.lge.com)
 - 분석 항목
     - [FOSSLight Source Scanner](https://fosslight.org/fosslight-guide/scanner/2_source.html)
     - [FOSSLight Binary Scanner](https://fosslight.org/fosslight-guide/scanner/3_binary.html)
@@ -37,12 +56,10 @@ title: 🚩FOSSLight Scanner Service
 {: .specific-title}
 
 1. 우측 상단 **New Project**를 눌러 프로젝트를 만듭니다.
-
-![New Project](images/7_fl_ss_newproject.png){: .styled-image}
+    ![New Project](images/7_fl_ss_newproject.png){: .styled-image}
 
 2. **Create a Project**에 아래 항목을 입력합니다.
-
-![Creat a Project](images/7_fl_ss_create_project.png){: .styled-image}
+    ![Creat a Project](images/7_fl_ss_create_project.png){: .styled-image}
 
 #### 프로젝트
 {: .under-bar-title}
@@ -202,25 +219,14 @@ Identify 기능은 수정 권한을 가진 Creator와 Editor만 사용할 수 �
     - All dep.: 패키지를 종속 관계 없이 나열하고, 같은 패키지는 한 번만 보여 줍니다.
 2. **Direct** : Direct 패키지입니다. 하위 Tree로 Transitive Dependency를 확인할 수 있습니다.
 3. **패키지 수** : Tree 하위에 있는 패키지 수입니다.
-4. **Licenses** : 선택한 그룹의 라이선스입니다. 결과 화면 7과 같습니다.
-5. **License Chip** : 결과 화면 8과 같습니다.
 
 #### Dependency OSS Table
 {: .under-bar-title}
 
 ![dependency_table](images/7_fl_ss_v2_dependency_table.png){: .styled-image}
 
-1. **행 선택** : 행을 선택합니다.
-2. **Purl** : 패키지 URL입니다. 재분석 시 같은 purl이면 Identified 정보가 다시 붙습니다.
-3. **OSS Name** : [OSS Table](#oss-table)과 같습니다.
-4. **OSS Version** : [OSS Table](#oss-table)과 같습니다.
-5. **License** : [OSS Table](#oss-table)과 같습니다.
-6. **Download Location** : [OSS Table](#oss-table)과 같습니다.
-7. **Copyright** : [OSS Table](#oss-table)과 같습니다.
-8. **Exclude** : [OSS Table](#oss-table)과 같습니다.
-9. **Identified only** : 결과 화면 12와 같습니다. Identified인 행만 남깁니다.
-10. **관계 배지** : Direct, Transitive, Root package 중 하나입니다.
-11. **정보 아이콘** : 그 패키지를 Identify 했다는 표시입니다.
+1. **Purl** : 패키지 URL입니다. 재분석 시 같은 purl이면 Identified 정보가 다시 붙습니다.
+2. **관계 배지** : Direct, Transitive, Root package 중 하나입니다.
 
 #### 파일 카드
 {: .under-bar-title}
@@ -232,15 +238,5 @@ Identify 기능은 수정 권한을 가진 Creator와 Editor만 사용할 수 �
 
 1. **Full viewer** : 파일 세부 내용을 엽니다.
 2. **다운로드** : 해당 파일을 다운로드합니다.
-3. **Identified / Scanned**
-    - Identified: Identify 기능으로 수정된 상태입니다. 
-    - Scanned: 스캐너 값 그대로입니다.
-4. **OSS name** : Open Source Software 이름입니다.
-5. **Version** : Open Source Software 버전입니다.
-6. **License** : 오른쪽 **...** 로 라이선스 목록을 열어 사용한 라이선스를 선택합니다.
-7. **Download location** : OSS 소스 코드를 받을 수 있는 URL입니다.
-8. **Comment** : 이 항목에 남기는 메모입니다.
-9. **Copyright** : Scanned 값입니다. Identify로 고치지 않습니다.
-10. **Exclude from the report** : 체크하면 해당 OSS는 FOSSLight Report에 Exclude로 작성됩니다.
-11. **Save** : 카드에서 수정한 값을 저장합니다.
-12. **Code** : 스캐너가 검출한 OSS 정보의 근거입니다.
+3. **Reset** : 수정된 값을 Scanned 값으로 되돌립니다.
+4. **Code** : 스캐너가 검출한 OSS 정보의 근거입니다.
