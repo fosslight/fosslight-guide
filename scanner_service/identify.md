@@ -232,7 +232,6 @@ OSS Table에서 되돌릴 행을 선택합니다. OSS 카드에서는 해당 OSS
 
 ![FOSSLight Report](images/identify_report.png){: .styled-image}
 
-프로젝트 화면에서 **FOSSLight Report**를 누르면 리포트가 받아집니다.
 
 ### 재분석할 경우
 {: #rescan .left-bar-title}
