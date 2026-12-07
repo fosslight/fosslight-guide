@@ -29,7 +29,7 @@ title: "  ㄴ Identify 기능"
 ## Identify 기능
 {: .left-bar-title}
 
-- FOSSLight Scanner는 오픈 소스를 분석한 결과를 보여 줍니다. 다만 검출 결과( 특히 Source 분석)에는 해당 오픈 소스가 실제로 사용되지 않은 다른 오픈 소스로 잘못 판단될 수도 있습니다. **Identify 기능은 사용자가 이를 실제로 사용된 오픈 소스 정보로 수정하는 기능입니다.**
+- FOSSLight Scanner는 오픈 소스를 분석한 결과를 보여 줍니다. 다만 검출 결과, 특히 Source 분석에는 실제로 사용하지 않은 오픈 소스가 검출되거나, 다른 오픈 소스로 잘못 판단된 항목이 있을 수 있습니다.  **Identify 기능은 사용자가 이를 실제로 사용된 오픈 소스 정보로 수정하는 기능입니다.**
 - 수정 가능한 정보는 OSS Name, OSS Version, License, Download location, Comment, Exclude입니다.    
   - Copyright는 Scanned 정보 그대로 유지하기 위해 수정할 수 없습니다.
 - Identified 정보는 Source와 Binary에서는 경로(path)를, Dependency에서는 purl을 key로 저장됩니다.     
@@ -71,7 +71,9 @@ Identify 적용 상태는 화면에 보이는 값이 Scanned 정보와 같은지
 | Scanned | 파란색 점 | 화면에 보이는 값이 이번 분석 결과와 동일합니다. |
 | Identified | 노란색 점 | Identified 정보가 적용 중입니다. OSS 카드에는 Identified 또는 Scanned 태그가 표기됩니다. |
 | Partly identified | 노란색이 반만 채워진 점 | 폴더에서만 나타납니다. 하위 경로에서 OSS가 있는 파일 중 일부만 Identified이고, 그 폴더에는 Folder rule이 없습니다. |
-| 상태 점 없음 | 점 없음 | OSS가 없는 파일이며 Folder rule 적용도 받지 않습니다. |
+| 상태 점 없음 | 점 없음 | OSS가 없는 파일이며 Folder rule 적용도 받지 않습니다. |    
+
+
 - 폴더에 Folder rule이 있거나, 하위 경로에 OSS가 있는 파일이 모두 Identified면 폴더 점은 노란색입니다.
 - Path 또는 Purl 옆 `Identified` 아이콘은 그 경로나 패키지에 저장한 Identified 정보가 있다는 표시입니다.
 
@@ -114,7 +116,7 @@ Identify 적용 상태는 화면에 보이는 값이 Scanned 정보와 같은지
 {: .specific-title}
 
 #### 3-1. 1개의 파일/패키지만 수정하는 방법
-{: .under-bar-title}
+{: .under-bar-title style="display: block; width: fit-content"}
 
 File(Source/Binary) 또는 Package(Dependency) 하나를 누릅니다.
 
@@ -224,12 +226,9 @@ OSS Table에서 되돌릴 행을 선택합니다. OSS 카드에서는 해당 OSS
 ### 5. Report를 FOSSLight Hub에 Upload
 {: .specific-title}
 
-- 프로젝트 화면의 **FOSSLight Report**는 FOSSLight Hub에서 Identification 단계에 업로드하는 파일입니다. 
-  - 파일명은 **fosslight_report_YYMMDD_{UUID 앞 8글자}.xlsx**입니다.
-- 적용 중인 Identified 정보가 있으면 그 정보가 반영된 리포트를 받습니다.
-- Identified 정보가 하나도 없으면 Scanned 정보 그대로의 리포트를 받습니다.
-- Identified 정보를 이전 Scanned 정보와 같게 되돌려 저장 기록이 모두 사라지면, 이후 다운로드는 다시 Scanned 정보 그대로의 리포트입니다.
-- 받은 파일을 [FOSSLight Hub Identification](https://fosslight.org/hub-guide/tutorial/1_project/2_Identification/)에 업로드합니다.
+- 화면에서 다운로드 가능한 **FOSSLight Report**는 [FOSSLight Hub Identification](https://fosslight.org/hub-guide/tutorial/1_project/2_Identification/)단계에서 업로드할 수 있는 오픈 소스 분석 결과 리포트입니다. 
+- Scanned 결과에 적용한 Identified 정보가 반영된 결과로 파일명은 **fosslight_report_YYMMDD_{UUID 앞 8글자}.xlsx**입니다.    
+
 
 ![FOSSLight Report](images/identify_report.png){: .styled-image}
 
@@ -240,7 +239,7 @@ OSS Table에서 되돌릴 행을 선택합니다. OSS 카드에서는 해당 OSS
 
 - 같은 프로젝트를 다시 분석하면, 같은 경로의 파일과 같은 purl의 패키지에는 저장해 둔 Identified 정보가 다시 보입니다.
 - OSS Name, OSS Version, License, Download location, Comment, Exclude의 Scanned 정보가 이전 분석과 모두 같을 때만 Identified 정보가 자동으로 적용됩니다.     
-  - **하나라도 달라지면 화면은 새 Scanned 정보를 보여주고, 표 위에 경고가 나옵니다.**
+  - **하나라도 달라지면 새 Scanned 정보를 보여주고, 표 위에 경고가 나옵니다.**
 
 ![재분석 경고](images/identify_held.png){: .styled-image}
 
@@ -258,7 +257,7 @@ OSS Table에서 되돌릴 행을 선택합니다. OSS 카드에서는 해당 OSS
 ![재분석 비교](images/identify_held_dialog.png){: .styled-image}
 
 #### 재분석 후 어떤 값을 쓸지 선택하기
-같은 프로젝트를 다시 분석했을 때, 스캐너가 분석한 정보와가 이전 분석의 정보와 달라지면 경고가 표시됩니다. 
+같은 프로젝트를 다시 분석했을 때, 스캐너가 분석한 정보가 이전 분석의 정보와 달라지면 경고가 표시됩니다. 
 `적용되지 않은 Identify 결과` 창에서 이번 스캔 결과를 쓸지, Identified 정보를 유지할지 선택할 수 있습니다.    
 - Scanned 정보: 스캐너가 분석한 결과입니다. 새 스캔에서 달라진 값은 굵게 표시됩니다.
 - Identified 정보: 사용자가 직접 수정해 저장한 값입니다. 비교 창 아래에서 저장한 사람과 시간을 확인할 수 있습니다.

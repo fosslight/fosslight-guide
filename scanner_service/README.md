@@ -48,7 +48,7 @@ title: 🚩FOSSLight Scanner Service
 ### 로그인
 {: .specific-title}
 
-[http://fs.lge.com](http://fs.lge.com)에서 AD 계정 ID와 비밀번호를 입력합니다.
+[https://fs.lge.com](https://fs.lge.com)에서 AD 계정 ID와 비밀번호를 입력합니다.
 
 ![log-in](images/7_fl_ss_login.png){: .styled-image}
 
