@@ -179,6 +179,19 @@ fosslight -o test_result_wget -w "https://github.com/org/private-repo.git" --git
 fosslight compare -p FOSSLight_before_proj.yaml FOSSLight_after_proj.yaml -o test_result
 ```
 
+- Ex.5 소스 분석 한 번으로 SPDX와 CycloneDX JSON 파일을 함께 생성하는 방법
+
+```bash
+fosslight source -p ./src -f spdx-json cyclonedx-json -o report.json
+```
+
+`./src`는 분석할 소스 경로로 바꿉니다. `-f` 뒤에 출력 형식을 공백으로 구분해 지정합니다.
+두 형식 모두 확장자가 `.json`이므로 FOSSLight Scanner는 `-o`로 지정한 파일명에 형식 이름을 붙입니다.
+v2.1.35에서 위 명령을 실행하면 다음 두 파일이 생성됩니다.
+
+- `report_spdx-json.json`의 `spdxVersion` 값은 `SPDX-2.3`입니다.
+- `report_cyclonedx-json.json`의 `bomFormat` 값은 `CycloneDX`이고 `specVersion` 값은 `1.6`입니다.
+
 ### 실행 Parameter를 json으로 저장하여 호출하는 방법  
 {: .specific-title}
 1. [setting.json](https://github.com/fosslight/fosslight_scanner/blob/main/tests/setting.json) 포맷으로 실행 parameter별 값을 json 파일로 작성하여 저장
